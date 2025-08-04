@@ -68,7 +68,7 @@ public class SQLManager extends roryslibrary.managers.SQLManager implements Plug
 
 		LOAD_HORSES = "SELECT * FROM " + HORSE_TABLE + " WHERE owner=? ORDER BY id;";
 		GET_HORSE = "SELECT * FROM " + HORSE_TABLE + " WHERE owner=? AND id=? LIMIT 1;";
-		SAVE_HORSE = "INSERT INTO " + HORSE_TABLE + " (id, owner, name, tier, xp, health, movement_speed, jump_strength, color, style, type, variant, death_time, in_market, particle, items) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+		SAVE_HORSE = "INSERT INTO " + HORSE_TABLE + " (id, owner, name, tier, xp, health, max_health, movement_speed, jump_strength, color, style, type, variant, death_time, in_market, particle, items) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
 		DELETE_HORSES = "DELETE FROM " + HORSE_TABLE + " WHERE owner=?;";
 		DELETE_HORSE = "DELETE FROM " + HORSE_TABLE + " WHERE owner=? AND id=?;";
 		LOWER_HORSE_IDS = "UPDATE " + HORSE_TABLE + " SET id=id-1 WHERE owner=? AND id>?";
@@ -527,6 +527,7 @@ public class SQLManager extends roryslibrary.managers.SQLManager implements Plug
 		int tier = set.getInt("tier");
 		double xp = set.getDouble("xp");
 		double health = set.getDouble("health");
+		double maxHealth = set.getDouble("max_health");
 		double movementSpeed = set.getDouble("movement_speed");
 		double jumpStrength = set.getDouble("jump_strength");
 		EntityType entityType = EntityType.HORSE;
@@ -599,7 +600,7 @@ public class SQLManager extends roryslibrary.managers.SQLManager implements Plug
 			}
 		}
 
-		RPGHorse rpgHorse = new RPGHorse(horseOwner, tier, xp, name, health, movementSpeed, jumpStrength, horseInfo, inMarket, particle, items);
+		RPGHorse rpgHorse = new RPGHorse(horseOwner, tier, xp, name, health, maxHealth, movementSpeed, jumpStrength, horseInfo, inMarket, particle, items);
 
 		if (isDead) {
 			rpgHorse.setDead(true);
@@ -682,11 +683,12 @@ public class SQLManager extends roryslibrary.managers.SQLManager implements Plug
 			statement.setInt(4, horse.getTier());
 			statement.setDouble(5, horse.getXp());
 			statement.setDouble(6, horse.getHealth());
-			statement.setDouble(7, horse.getMovementSpeed());
-			statement.setDouble(8, horse.getJumpStrength());
-			statement.setString(9, horse.getColor().name());
-			statement.setString(10, horse.getStyle().name());
-			statement.setString(11, horse.getEntityType().name());
+			statement.setDouble(7, horse.getMaxHealth());
+			statement.setDouble(8, horse.getMovementSpeed());
+			statement.setDouble(9, horse.getJumpStrength());
+			statement.setString(10, horse.getColor().name());
+			statement.setString(11, horse.getStyle().name());
+			statement.setString(12, horse.getEntityType().name());
 
 			String variant = "";
 			if (plugin.getVersion().getWeight() < 11) {

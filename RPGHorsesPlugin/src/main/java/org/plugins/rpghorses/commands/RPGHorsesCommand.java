@@ -382,7 +382,8 @@ public class RPGHorsesCommand implements CommandExecutor {
 			this.messagingUtil.sendMessageAtPath(p, "messages.no-horses");
 			return false;
 		}
-		
+		// 刷新血量
+		this.stableGUIManager.setupStableGUI(horseOwner);
 		horseOwner.openStableGUIPage(1);
 		return true;
 	}

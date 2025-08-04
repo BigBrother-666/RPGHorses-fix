@@ -92,6 +92,7 @@ public class InventoryClickListener implements Listener {
 						if (e.isLeftClick()) {
 							clickRPGHorse(p, horseOwner, rpgHorse);
 						} else if (e.isRightClick()) {
+							horseGUIManager.reload();
 							horseOwner.openHorseGUI(horseGUIManager.getHorseGUI(rpgHorse));
 						}
 					}
@@ -175,6 +176,7 @@ public class InventoryClickListener implements Listener {
 						messagingUtil.sendMessageAtPath(p, "messages.not-enough-xp", rpgHorse);
 						p.closeInventory();
 					}
+					horseGUIManager.reload();
 				} else if (itemPurpose == ItemPurpose.RENAME) {
 					AnvilGUI.Builder builder = new AnvilGUI.Builder().plugin(plugin);
 					builder.onClose(player -> new BukkitRunnable() {

@@ -37,7 +37,7 @@ public class RPGHorse {
 	@Getter @Setter
 	private long lastMoveTime;
 
-	public RPGHorse(HorseOwner horseOwner, int tier, double xp, String name, double health, double movementSpeed, double jumpStrength, AbstractHorseInfo horseInfo, boolean inMarket, Particle particle) {
+	public RPGHorse(HorseOwner horseOwner, int tier, double xp, String name, double health, double maxHealth, double movementSpeed, double jumpStrength, AbstractHorseInfo horseInfo, boolean inMarket, Particle particle) {
 		this.horseOwner = horseOwner;
 		this.horseInfo = horseInfo;
 		this.setName(name);
@@ -46,14 +46,15 @@ public class RPGHorse {
 		this.setMovementSpeed(movementSpeed);
 		this.setJumpStrength(jumpStrength);
 		this.setHealth(health);
+		this.setMaxHealth(maxHealth);
 		this.setInMarket(inMarket);
 		this.setParticle(particle);
 		this.items.put(0, new ItemStack(Material.SADDLE));
 		setItems(this.items);
 	}
 
-	public RPGHorse(HorseOwner horseOwner, int tier, double xp, String name, double health, double movementSpeed, double jumpStrength, AbstractHorseInfo horseInfo, boolean inMarket, Particle particle, HashMap<Integer, ItemStack> items) {
-		this(horseOwner, tier, xp, name, health, movementSpeed, jumpStrength, horseInfo, inMarket, particle);
+	public RPGHorse(HorseOwner horseOwner, int tier, double xp, String name, double health, double maxHealth, double movementSpeed, double jumpStrength, AbstractHorseInfo horseInfo, boolean inMarket, Particle particle, HashMap<Integer, ItemStack> items) {
+		this(horseOwner, tier, xp, name, health, maxHealth, movementSpeed, jumpStrength, horseInfo, inMarket, particle);
 		if (items != null) {
 			this.setItems(items);
 		}

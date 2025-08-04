@@ -75,6 +75,7 @@ public class HorseOwnerManager {
 					int tier = config.getInt(path + "tier");
 					double xp = config.getDouble(path + "xp");
 					double health = config.getDouble(path + "health");
+					double maxHealth = config.getDouble(path + "max-health", health);
 					double movementSpeed = config.getDouble(path + "movement-speed");
 					double jumpStrength = config.getDouble(path + "jump-strength");
 					EntityType entityType = EntityType.HORSE;
@@ -132,7 +133,7 @@ public class HorseOwnerManager {
 						((LegacyHorseInfo) horseInfo).setEffect(effect);
 					}
 
-					RPGHorse rpgHorse = new RPGHorse(horseOwner, tier, xp, name, health, movementSpeed, jumpStrength, horseInfo, inMarket, particle, items);
+					RPGHorse rpgHorse = new RPGHorse(horseOwner, tier, xp, name, health, maxHealth, movementSpeed, jumpStrength, horseInfo, inMarket, particle, items);
 
 					if (isDead) {
 						rpgHorse.setDead(true);
@@ -188,7 +189,9 @@ public class HorseOwnerManager {
 				config.set(path + "name", rpgHorse.getName());
 				config.set(path + "tier", rpgHorse.getTier());
 				config.set(path + "xp", rpgHorse.getXp());
+				// TODO bug
 				config.set(path + "health", rpgHorse.getHealth());
+				config.set(path + "max-health", rpgHorse.getMaxHealth());
 				config.set(path + "movement-speed", rpgHorse.getMovementSpeed());
 				config.set(path + "jump-strength", rpgHorse.getJumpStrength());
 				config.set(path + "type", rpgHorse.getEntityType().name());
