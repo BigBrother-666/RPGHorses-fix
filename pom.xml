@@ -7,22 +7,44 @@
     <groupId>org.plugins.rpghorses</groupId>
     <artifactId>RPGHorses</artifactId>
     <version>1.0.0</version>
+    <repositories>
+        <repository>
+            <id>spigotmc-repo</id>
+            <url>https://hub.spigotmc.org/nexus/content/repositories/snapshots/</url>
+        </repository>
+<!--        <repository>-->
+<!--            <id>songoda-repo</id>-->
+<!--            <url>https://repo.songoda.com/repository/public/</url>-->
+<!--        </repository>-->
+        <repository>
+            <id>sonatype</id>
+            <url>https://oss.sonatype.org/content/groups/public/</url>
+        </repository>
+        <repository>
+            <id>codemc-snapshots</id>
+            <url>https://repo.codemc.io/repository/maven-snapshots/</url>
+        </repository>
+        <repository>
+            <id>jitpack.io</id>
+            <url>https://jitpack.io</url>
+        </repository>
+    </repositories>
     <modules>
         <module>API</module>
-        <module>1_11_2</module>
-        <module>1_12_2</module>
-        <module>1_13_2</module>
-        <module>1_14_4</module>
-        <module>1_15_2</module>
-        <module>1_16_3</module>
-        <module>1_16_4</module>
-        <module>1_16_5</module>
-        <module>1_17</module>
-        <module>1_18_1</module>
-        <module>1_18_2</module>
-        <module>1_19</module>
-        <module>1_20</module>
-        <module>1_20_2</module>
+<!--        <module>1_11_2</module>-->
+<!--        <module>1_12_2</module>-->
+<!--        <module>1_13_2</module>-->
+<!--        <module>1_14_4</module>-->
+<!--        <module>1_15_2</module>-->
+<!--        <module>1_16_3</module>-->
+<!--        <module>1_16_4</module>-->
+<!--        <module>1_16_5</module>-->
+<!--        <module>1_17</module>-->
+<!--        <module>1_18_1</module>-->
+<!--        <module>1_18_2</module>-->
+<!--        <module>1_19</module>-->
+<!--        <module>1_20</module>-->
+<!--        <module>1_20_2</module>-->
         <module>1_20_4</module>
         <module>RPGHorsesPlugin</module>
     </modules>
